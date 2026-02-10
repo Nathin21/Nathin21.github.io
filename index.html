@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Birthday Story 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes boxOpen {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes cardSlide {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            10% {
+                transform: rotate(5deg);
+            }
+
+            20% {
+                transform: rotate(-5deg);
+            }
+
+            30% {
+                transform: rotate(5deg);
+            }
+
+            40% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        .page {
+            width: 100vw;
+            height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .show {
+            display: flex;
+        }
+
+        .p1 {
+            background: linear-gradient(#ff758c, #ff7eb3)
+        }
+
+        .p2 {
+            background: linear-gradient(#ff9a9e, #fad0c4)
+        }
+
+        .p3 {
+            background: linear-gradient(#a18cd1, #fbc2eb)
+        }
+
+        .p4 {
+            background: linear-gradient(#ffecd2, #fcb69f)
+        }
+
+        /* --- Page 1: New Realistic Gift Box --- */
+        .gift-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 20px;
+        }
+
+        .gift-container:hover {
+            transform: scale(1.1);
+        }
+
+        .gift {
+            width: 150px;
+            height: 120px;
+            background: #ff4081;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            animation: shake 1.5s infinite ease-in-out;
+        }
+
+        /* Box Lid */
+        .gift::before {
+            content: '';
+            position: absolute;
+            width: 164px;
+            height: 35px;
+            background: #e91e63;
+            top: -10px;
+            left: -7px;
+            border-radius: 5px;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Ribbon */
+        .gift::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 100%;
+            background: #ffd700;
+            /* Gold Ribbon */
+            left: 60px;
+            top: 0;
+            z-index: 1;
+        }
+
+        .bow {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            z-index: 3;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+        }
+
+        /* --- Page 2: Bday Text --- */
+        .bdayText {
+            font-family: 'Great Vibes', cursive;
+            font-size: 55px;
+            margin: 10px;
+        }
+
+        #wordTyping {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            min-height: 40px;
+            margin-top: 20px;
+            padding: 0 20px;
+        }
+
+        .word {
+            opacity: 0;
+            display: inline-block;
+            transition: opacity 0.4s;
+            margin-right: 8px;
+        }
+
+        /* --- Page 3: Memory Cards --- */
+        .cardWrap {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            width: 250px;
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: 0.5s;
+            opacity: 0;
+            background: #eee;
+        }
+
+        .card img,
+        .card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: block;
+        }
+
+        .card video {
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .card:hover video {
+            opacity: 1;
+        }
+
+        .show .card:nth-child(1) {
+            animation: cardSlide 1.5s ease forwards 1s;
+        }
+
+        .show .card:nth-child(2) {
+            animation: cardSlide 1.5s ease forwards 2.5s;
+        }
+
+        .show .card:nth-child(3) {
+            animation: cardSlide 1.5s ease forwards 4s;
+        }
+
+        /* --- Page 4: Message Box --- */
+        .message-box {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            max-width: 75%;
+            min-height: 250px;
+            font-size: 22px;
+            line-height: 1.8;
+            color: #333;
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .show .message-box {
+            animation: boxOpen 1.2s ease forwards 0.5s;
+        }
+
+        .bottomBtn {
+            margin-top: 40px;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 30px;
+            background: #ff4081;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0;
+        }
+
+        .p2.show .bottomBtn {
+            animation: fadeUp 1s ease forwards 4s;
+        }
+
+        .p3.show .bottomBtn {
+            animation: fadeUp 1s ease forwards 5.5s;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 22px;
+            animation: floatUp 6s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-120vh);
+                opacity: 0;
+            }
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="confetti"></canvas>
+
+    <div class="page p1 show" id="p1">
+        <h1 style="margin-bottom: 40px;">Tap Your Gift 🎁</h1>
+        <div class="gift-container" onclick="nextPage()">
+            <div class="bow">🎀</div>
+            <div class="gift"></div>
+        </div>
+        <p style="margin-top: 30px; font-weight: 300; opacity: 0.8;">Click the box to open!</p>
+    </div>
+
+    <div class="page p2" id="p2">
+        <div class="bdayText">Happiee Birthday Yuva 🎂❤️</div>
+        <div id="wordTyping"></div>
+        <button class="bottomBtn" onclick="nextPage()">Continue ➜</button>
+    </div>
+
+    <div class="page p3" id="p3">
+        <h1 style="margin-bottom: 30px;">Happieee Memories 💖</h1>
+        <div class="cardWrap">
+            <div class="card"><img src="img.jpeg"><video src="vid.mp4" muted loop></video></div>
+            <div class="card"><img src="img_3.jpeg"><video src="vid_3.mp4" muted loop></video></div>
+            <div class="card"><img src="img_2.jpeg"><video src="vid_2.mp4" muted loop></video></div>
+
+        </div>
+        <button class="bottomBtn" onclick="nextPage()">Next ➜</button>
+    </div>
+
+    <div class="page p4" id="p4">
+        <h1>Special Message 💌</h1>
+        <div class="message-box">
+            <div id="finalMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        let current = 1;
+        const sentence2 = "May all your dreams come true and your smile never fade. 🎉😊";
+
+        const longMessage = "Happy Birthday✨ On this special day, I wish you a life filled with peace, success, and endless happiness—may every dream you carry slowly turn into reality, and may you always stay the beautiful soul you are, no matter where life takes you.💫 <br> Apram....<br> Santhosh bro oda happy ahh iru😹🫶🏻 <br> Happy Birthday Once Again ❤️🎂";
+
+        function nextPage() {
+            document.getElementById("p" + current).classList.remove("show");
+            current++;
+            document.getElementById("p" + current).classList.add("show");
+
+            if (current == 2) {
+                startConfetti();
+                startHearts();
+                setTimeout(() => { typeByWord("wordTyping", sentence2, 200); }, 1500);
+            }
+            if (current == 4) {
+                setTimeout(() => { typeByWord("finalMessage", longMessage, 120); }, 1800);
+            }
+        }
+
+        function typeByWord(elementId, text, speed) {
+            const container = document.getElementById(elementId);
+            const words = text.split(/(\s+|<br\s*\/?>)/);
+            container.innerHTML = "";
+
+            let delayCount = 0;
+            words.forEach((word) => {
+                if (word.trim() === "" && !word.includes("<br>")) return;
+
+                let span = document.createElement("span");
+                if (word.includes("<br>")) {
+                    span.innerHTML = "<br>";
+                } else {
+                    span.innerHTML = word;
+                    span.className = "word";
+                    span.style.marginRight = "8px";
+                }
+
+                container.appendChild(span);
+                setTimeout(() => { span.style.opacity = "1"; }, delayCount * speed);
+                delayCount++;
+            });
+        }
+
+        // --- Effects ---
+        function startHearts() {
+            for (let i = 0; i < 20; i++) {
+                let h = document.createElement("div");
+                h.innerHTML = "❤️";
+                h.className = "heart";
+                h.style.left = Math.random() * 100 + "vw";
+                h.style.animationDuration = (Math.random() * 3 + 4) + "s";
+                document.body.appendChild(h);
+            }
+        }
+
+        document.querySelectorAll(".card").forEach(card => {
+            const video = card.querySelector("video");
+            card.addEventListener("mouseenter", () => { if (video) video.play() });
+            card.addEventListener("mouseleave", () => { if (video) { video.pause(); video.currentTime = 0; } });
+        });
+
+        const canvas = document.getElementById("confetti");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let pieces = [];
+
+        function startConfetti() {
+            for (let i = 0; i < 150; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 5 + 5,
+                    speed: Math.random() * 3 + 2,
+                    color: `hsl(${Math.random() * 360}, 100%, 70%)`
+                });
+            }
+            updateConfetti();
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach(p => {
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+                p.y += p.speed;
+                if (p.y > canvas.height) p.y = -10;
+            });
+            requestAnimationFrame(updateConfetti);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+
+</html>
